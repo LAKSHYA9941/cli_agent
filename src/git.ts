@@ -14,15 +14,47 @@ export function git(...args: string[]): string {
   }
 }
 
-export function getDiff(mode: DiffMode, base: string): string {
+function detectBase(explicitBase?: string): string {
+  if (explicitBase !== undefined) return explicitBase;
+
+  try {
+    const ref = execFileSync("git", ["symbolic-ref", "--short", "refs/remotes/origin/HEAD"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    if (ref) return ref;
+  } catch {
+    // Fall back to common branch names when origin/HEAD is unavailable.
+  }
+
+  for (const branch of ["main", "master", "origin/main", "origin/master"]) {
+    try {
+      execFileSync("git", ["rev-parse", "--verify", "--quiet", branch], {
+        stdio: "ignore",
+      });
+      return branch;
+    } catch {
+      // Try the next candidate.
+    }
+  }
+
+  die("Couldn't find a base branch. Pass one with --base <name>.");
+}
+
+export function getDiff(mode: DiffMode, base?: string): string {
+  const resolvedBase = mode === "branch" ? detectBase(base) : undefined;
   const args =
     mode === "staged"
       ? ["diff", "--staged", "--", ".", ...IGNORE]
-      : ["diff", `${base}...HEAD`, "--", ".", ...IGNORE];
+      : ["diff", `${resolvedBase}...HEAD`, "--", ".", ...IGNORE];
 
   let diff = git(...args);
   if (!diff.trim()) {
-    die(mode === "staged" ? "Nothing staged. Run git add first." : `No diff vs ${base}`);
+    die(
+      mode === "staged"
+        ? "Nothing staged. Run git add first."
+        : `No diff vs ${resolvedBase}. Common causes: you are on the base branch itself, so ${resolvedBase}...HEAD has no unique commits, or the repository has no commits/HEAD yet.`,
+    );
   }
 
   if (diff.length > MAX_DIFF_CHARS) {

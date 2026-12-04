@@ -13,7 +13,7 @@ export const IGNORE = [
 export interface CliOptions {
   cmd: string | undefined;
   subcmd: string | undefined;
-  base: string;
+  base: string | undefined;
   apply: boolean;
 }
 
@@ -26,7 +26,7 @@ export function getCliOptions(): CliOptions {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
-      base: { type: "string", default: "main" },
+      base: { type: "string" },
       apply: { type: "boolean", default: false },
     },
   });
