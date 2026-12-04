@@ -1,5 +1,5 @@
 {
-  "name": "gitreview",
+  "name": "@ls_1128/git-review",
   "version": "1.0.1",
   "description": "CLI agent that generates Conventional Commits and streams code reviews from git diffs using Groq",
   "main": "./dist/index.js",
@@ -33,5 +33,16 @@
     "tsup": "^9.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LAKSHYA9941/git-review.git"
+  },
+  "homepage": "https://github.com/LAKSHYA9941/git-review#readme"
 }
