@@ -1,13 +1,27 @@
 {
-  "name": "cli_agent",
+  "name": "gitreview",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "CLI agent that generates Conventional Commits and streams code reviews from git diffs using Groq",
+  "main": "./dist/index.js",
+  "bin": {
+    "gitreview": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
+    "build": "tsup src/index.ts --format esm --clean",
+    "prepublishOnly": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "git",
+    "code-review",
+    "commit",
+    "cli",
+    "groq"
+  ],
+  "author": "Lakshya Sharma",
   "license": "ISC",
   "type": "module",
   "dependencies": {
