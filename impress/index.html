@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ed" />
+    <meta
+      name="description"
+      content="A gentle daily check-in: if your day were weather, what would it be?"
+    />
+    <title>Afterglow — how did the day land on you?</title>
+    <link rel="stylesheet" href="./day-weather.css" />
+    <script src="./day-weather.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <a class="wordmark" href="#" aria-label="Afterglow home">
+          <span class="wordmark-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 21.5a9.5 9.5 0 1 1 18 0" stroke="currentColor" stroke-linecap="round" stroke-width="2.3" />
+              <path d="M5 25h22M10 28h12" stroke="currentColor" stroke-linecap="round" stroke-width="2.3" />
+              <circle cx="16" cy="17" r="3.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span>afterglow<span class="wordmark-period">.</span></span>
+        </a>
+        <div class="masthead-note">
+          <span class="note-sparkle" aria-hidden="true">✳</span>
+          A softer way to check in
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A MOMENT FOR YOU</p>
+          <h1>How did the day land on you<span class="heading-question">?</span></h1>
+          <p class="welcome-copy">
+            Not the highlight reel. The weather on the inside.<br class="desktop-break" />
+            Pick a sky. We'll find the words together.
+          </p>
+        </section>
+
+        <section class="check-in" aria-label="Your daily weather check-in">
+          <article class="sky-card" id="sky-card" data-weather="unwritten">
+            <div class="sky-meta">
+              <span class="sky-kicker">TODAY, IN YOUR OWN WEATHER</span>
+              <span class="sky-date" id="sky-date"></span>
+            </div>
+            <div class="sky-art" aria-hidden="true">
+              <span class="sky-orb"></span>
+              <span class="sky-star star-one"></span>
+              <span class="sky-star star-two"></span>
+              <span class="sky-star star-three"></span>
+              <span class="sky-star star-four"></span>
+              <span class="cloud cloud-back"></span>
+              <span class="cloud cloud-front"></span>
+              <span class="rain-drop drop-one"></span>
+              <span class="rain-drop drop-two"></span>
+              <span class="rain-drop drop-three"></span>
+              <span class="rain-drop drop-four"></span>
+              <svg class="storm-bolt" viewBox="0 0 48 68" fill="none">
+                <path d="M28 3 6 37h15l-5 28 26-39H26l2-23Z" fill="currentColor" />
+              </svg>
+              <div class="hill hill-back"></div>
+              <div class="hill hill-front"></div>
+            </div>
+            <div class="sky-caption">
+              <span class="forecast-label" id="forecast-label">THE FORECAST IS YOURS</span>
+              <h2 id="sky-title">A day, still becoming.</h2>
+              <p id="sky-description">There is no wrong kind of weather here.</p>
+            </div>
+            <div class="postcard" id="postcard" hidden>
+              <div class="postcard-rule"></div>
+              <div class="postcard-header">
+                <span>POSTCARD FROM TODAY</span>
+                <span class="postcard-stamp" aria-hidden="true">✳</span>
+              </div>
+              <p id="postcard-message"></p>
+              <span class="postcard-signoff">Kept gently, just for you.</span>
+            </div>
+          </article>
+
+          <article class="reflection-card">
+            <div class="reflection-header">
+              <span class="step-number">01</span>
+              <div>
+                <p class="eyebrow">NO FORECAST IS A BAD ONE</p>
+                <h2>Choose the closest sky.</h2>
+              </div>
+            </div>
+
+            <div class="weather-options" id="weather-options" role="group" aria-label="Choose how your day felt">
+              <button class="weather-option" type="button" data-weather="sunny" aria-pressed="false">
+                <span class="weather-icon sunny-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="5" /><path d="M16 3v4m0 18v4M3 16h4m18 0h4M6.8 6.8l2.8 2.8m12.8 12.8 2.8 2.8m0-18.4-2.8 2.8M9.6 22.4l-2.8 2.8" /></svg>
+                </span>
+                <span class="option-copy"><strong>Sunbreak</strong><small>A little light got in</small></span>
+                <span class="option-check" aria-hidden="true"></span>
+              </button>
+              <button class="weather-option" type="button" data-weather="mixed" aria-pressed="false">
+                <span class="weather-icon mixed-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><circle cx="11" cy="11" r="4" /><path d="M11 3v2m0 12v2M3 11h2m12 0h2m-13.7-5.7 1.5 1.5m8.4 8.4 1.5 1.5M17 23a5 5 0 0 0-5-5H9a5 5 0 0 0 0 10h12a4 4 0 0 0 1-7.9" /></svg>
+                </span>
+                <span class="option-copy"><strong>A mixed sky</strong><small>A little of everything</small></span>
+                <span class="option-check" aria-hidden="true"></span>
+              </button>
+              <button class="weather-option" type="button" data-weather="rainy" aria-pressed="false">
+                <span class="weather-icon rainy-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M8 20a6 6 0 1 1 1.2-11.9A8 8 0 0 1 24.7 12 4.5 4.5 0 0 1 24 21H8Z" /><path d="m11 24-1 3m8-3-1 3m8-3-1 3" /></svg>
+                </span>
+                <span class="option-copy"><strong>Soft rain</strong><small>It's been a lot</small></span>
+                <span class="option-check" aria-hidden="true"></span>
+              </button>
+              <button class="weather-option" type="button" data-weather="stormy" aria-pressed="false">
+                <span class="weather-icon stormy-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M8 18a6 6 0 1 1 1.2-11.9A8 8 0 0 1 24.7 10 4.5 4.5 0 0 1 24 19H8Z" /><path d="m18 17-5 7h4l-1 5 6-8h-4l1-4Z" /></svg>
+                </span>
+                <span class="option-copy"><strong>Passing storm</strong><small>I made it through</small></span>
+                <span class="option-check" aria-hidden="true"></span>
+              </button>
+              <button class="weather-option" type="button" data-weather="starry" aria-pressed="false">
+                <span class="weather-icon starry-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M20 5a11 11 0 1 0 7 19A12 12 0 0 1 20 5Z" /><path d="m24 5 .8 2.2L27 8l-2.2.8L24 11l-.8-2.2L21 8l2.2-.8L24 5Zm-8 12 .7 1.8 1.8.7-1.8.7L16 22l-.7-1.8-1.8-.7 1.8-.7L16 17Z" /></svg>
+                </span>
+                <span class="option-copy"><strong>Quiet stars</strong><small>Soft, slow, inward</small></span>
+                <span class="option-check" aria-hidden="true"></span>
+              </button>
+              <button class="weather-option" type="button" data-weather="forming" aria-pressed="false">
+                <span class="weather-icon forming-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" fill="none"><path d="M16 4v24m12-12H4M7.5 7.5l17 17m0-17-17 17" /><circle cx="16" cy="16" r="5" /></svg>
+                </span>
+                <span class="option-copy"><strong>Still forming</strong><small>I'm not sure yet</small></span>
+                <span class="option-check" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <form class="reflection-form" id="reflection-form" hidden>
+              <label class="reflection-prompt" for="day-note" id="day-prompt">
+                What small thing brought a bit of light?
+              </label>
+              <textarea
+                id="day-note"
+                name="day-note"
+                maxlength="400"
+                rows="3"
+                placeholder="A person, a pause, a tiny win... or leave this blank."
+              ></textarea>
+              <div class="form-footer">
+                <span class="privacy-note" id="privacy-note">Just for you. Saved only on this device.</span>
+                <span class="character-count" id="character-count">0 / 400</span>
+              </div>
+              <button class="save-button" type="submit">
+                <span id="save-label">Keep this little moment</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" /></svg>
+              </button>
+              <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="gentle-note" id="gentle-note">
+              <span aria-hidden="true">↳</span>
+              No need to make it make sense. Just notice.
+            </div>
+          </article>
+        </section>
+
+        <section class="weather-diary" id="weather-diary" hidden>
+          <div class="diary-heading">
+            <div>
+              <p class="eyebrow">THE DAYS YOU'VE KEPT</p>
+              <h2>Your little weather diary</h2>
+            </div>
+            <span class="diary-mark" aria-hidden="true">✳</span>
+          </div>
+          <div class="diary-list" id="diary-list"></div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>A tiny ritual for being on your own side.</span>
+        <span><span class="privacy-lock" aria-hidden="true">◌</span> Private by nature. No account, no audience.</span>
+      </footer>
+    </div>
+  </body>
+</html>
