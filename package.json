@@ -2,7 +2,6 @@
   "name": "@ls_1128/git-review",
   "version": "1.0.1",
   "description": "CLI agent that generates Conventional Commits and streams code reviews from git diffs using Groq",
-  "main": "./dist/index.js",
   "bin": {
     "gitreview": "./dist/index.js"
   },
@@ -11,15 +10,19 @@
   ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --clean",
-    "prepublishOnly": "npm run build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
     "git",
-    "code-review",
-    "commit",
     "cli",
-    "groq"
+    "ai",
+    "groq",
+    "llama",
+    "commit-message",
+    "code-review",
+    "conventional-commits"
   ],
   "author": "Lakshya Sharma",
   "license": "ISC",
@@ -44,5 +47,8 @@
     "type": "git",
     "url": "git+https://github.com/LAKSHYA9941/git-review.git"
   },
-  "homepage": "https://github.com/LAKSHYA9941/git-review#readme"
+  "homepage": "https://github.com/LAKSHYA9941/git-review#readme",
+  "bugs": {
+    "url": "https://github.com/LAKSHYA9941/git-review/issues"
+  }
 }

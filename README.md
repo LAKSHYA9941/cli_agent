@@ -1,162 +1,94 @@
-# gitreview
+# @ls_1128/git-review
 
-`gitreview` is a command-line helper for Git repositories. It sends a Git diff to
-the Groq API to generate either a Conventional Commit message or a streamed code
-review.
+CLI tool that generates Conventional Commit messages and streams code reviews from git diffs using Groq.
 
-It has two workflows:
+[![npm version](https://img.shields.io/npm/v/@ls_1128/git-review)](https://www.npmjs.com/package/@ls_1128/git-review)
+[![CI](https://github.com/LAKSHYA9941/git-review/actions/workflows/ci.yml/badge.svg)](https://github.com/LAKSHYA9941/git-review/actions/workflows/ci.yml)
+[![License: ISC](https://img.shields.io/badge/license-ISC-blue.svg)](LICENSE)
 
-- **Commit message:** generate a message from staged changes and, optionally,
-  commit with it after confirmation.
-- **Code review:** review staged changes or compare the current branch with a
-  base branch.
+## Quick start
 
-## Requirements
-
-- Node.js 18 or later
-- npm
-- Git, with the project directory inside a Git repository
-- A Groq API key
-
-## Setup
-
-Clone the repository, then install dependencies and build the CLI:
+Run without installing:
 
 ```sh
-npm install
-npm run build
+npx @ls_1128/git-review commit
 ```
 
-The CLI loads `.env` from the current working directory. Create it in the
-directory where you will run `gitreview`, or set these variables in your shell:
-
-```dotenv
-GROQ_API_KEY=your_groq_api_key
-# Optional; defaults to llama-3.3-70b-versatile
-GROQ_MODEL=llama-3.3-70b-versatile
-```
-
-Keep API keys private. The `.gitignore` in this repository excludes `.env`
-files here; if you create one in another repository, verify that repository
-also ignores it. Setting `GROQ_API_KEY` in your shell avoids storing the key
-in a file.
-
-## Usage
-
-After building, run the CLI with Node:
+Or install globally (requires Node.js >= 18):
 
 ```sh
-node dist/index.js <command> [options]
-```
-
-Alternatively, make the `gitreview` command available on your machine:
-
-```sh
-npm link
-```
-
-Then run it from any Git repository:
-
-```sh
-gitreview <command> [options]
-```
-
-### Generate a commit message
-
-Stage the changes you want included, then run:
-
-```sh
+npm i -g @ls_1128/git-review
 gitreview commit
-```
-
-The generated message is printed but not committed. To allow the CLI to commit
-with the generated message, use `--apply`:
-
-```sh
-gitreview commit --apply
-```
-
-With `--apply`, the CLI asks for confirmation before running `git commit`.
-Answer `y` to commit; any other response leaves the changes uncommitted.
-
-### Review changes
-
-Review the staged diff:
-
-```sh
 gitreview review
 ```
 
-Review the current branch against a base branch:
+## API key setup
 
-```sh
-gitreview review branch
+Get an API key at [console.groq.com](https://console.groq.com), then set `GROQ_API_KEY`:
+
+PowerShell:
+
+```powershell
+$env:GROQ_API_KEY="gsk_..."
 ```
 
-The base branch is detected from `origin/HEAD` when available, then from
-`main`, `master`, `origin/main`, or `origin/master`. Specify a base explicitly
-when needed:
+Bash:
 
 ```sh
-gitreview review branch --base main
+export GROQ_API_KEY=gsk_...
 ```
 
-The review is streamed to the terminal. It asks the model to identify bugs and
-risks, security issues, maintainability suggestions, and missing tests. It does
-not modify files.
+Or place a `.env` file in the directory where you run the command:
 
-## Commands and options
+```dotenv
+GROQ_API_KEY=gsk_...
+```
 
-| Command | Behavior |
+Optional: set `GROQ_MODEL` to override the default model (`llama-3.3-70b-versatile`).
+
+## Commands
+
+| Command | Description |
 | --- | --- |
-| `commit` | Generate a Conventional Commit message from staged changes. |
-| `commit --apply` | Generate a message, ask for confirmation, and commit if accepted. |
-| `review` | Review the staged diff. |
-| `review branch` | Review the current branch against a detected or specified base. |
-| `review branch --base <branch>` | Choose the base branch for the branch review. |
+| `gitreview commit` | Generate a Conventional Commit message from staged changes. |
+| `gitreview commit --apply` | Generate a commit message, prompt `[y/N]`, and run `git commit` if `y`. |
+| `gitreview review` | Stream a code review for staged changes. |
+| `gitreview review branch` | Stream a code review for committed changes on the current branch vs base. |
+| `gitreview review branch --base <name>` | Stream a code review comparing `<name>...HEAD`. |
 
-## Diff handling
+## How it works
 
-- Commit-message generation and the default review use **staged changes only**.
-- Branch review compares `<base>...HEAD`; it reviews committed branch changes,
-  not uncommitted working-tree changes.
-- Lockfiles (`package-lock.json`, `pnpm-lock.yaml`, and `yarn.lock`) and
-  minified `.min.js` files are excluded from diffs.
-- Diffs larger than 24,000 characters are truncated before being sent to the
-  model.
-- Git errors, an empty diff, a missing API key, or an unavailable base branch
-  are reported in the terminal.
+1. Runs `git diff` for staged changes or `<base>...HEAD`.
+2. Filters out excluded files at any directory depth.
+3. Truncates diffs above 24,000 characters and wraps the diff in `<diff>...</diff>`.
+4. Sends the diff to Groq and outputs either a commit message or a streamed review.
 
-## Configuration
+## Privacy and safety
 
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `GROQ_API_KEY` | Yes | — | API key used to authenticate with Groq. |
-| `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | Groq model used for generation and review. |
+- Your diff is sent to the Groq API. Do not run it on code you cannot share with Groq.
+- Excluded from diffs at any depth: `package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `*.min.js`, `.env`, `.env.*`, `*.pem`, `*.key`, `id_rsa*`.
+- Never modifies working tree files.
+- Only `gitreview commit --apply` runs `git commit`, and only after you type `y`.
+
+## Limitations
+
+- `commit` and default `review` inspect staged changes only (`git add` first).
+- `review branch` inspects committed changes only (`<base>...HEAD`), not uncommitted edits.
+- Diffs longer than 24,000 characters are truncated before being sent.
+- Base branch auto-detection checks in order: `origin/HEAD`, `main`, `master`, `origin/main`, `origin/master`.
 
 ## Development
 
-Build the executable bundle:
+Requires Node 22 for the `test/**/*.test.ts` test glob:
 
 ```sh
+git clone https://github.com/LAKSHYA9941/git-review.git
+cd git-review
+npm ci
+npm test
 npm run build
 ```
 
-Type-check the TypeScript sources:
+## License
 
-```sh
-npx tsc --noEmit
-```
-
-The package currently has no automated test suite configured.
-
-## Project structure
-
-```text
-src/
-  index.ts   CLI entry point
-  cli.ts     Commit and review workflows
-  git.ts     Git diff and commit operations
-  config.ts  CLI options and shared configuration
-  llm.ts     Groq API prompts and streamed completions
-```
+[ISC](LICENSE)
