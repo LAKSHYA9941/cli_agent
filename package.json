@@ -1,6 +1,6 @@
 {
   "name": "@ls_1128/git-review",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "CLI agent that generates Conventional Commits and streams code reviews from git diffs using Groq",
   "bin": {
     "gitreview": "./dist/index.js"
