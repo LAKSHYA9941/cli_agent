@@ -44,7 +44,7 @@ Or place a `.env` file in the directory where you run the command:
 GROQ_API_KEY=gsk_...
 ```
 
-Optional: set `GROQ_MODEL` to override the default model (`llama-3.3-70b-versatile`).
+Optional: set `GROQ_MODEL` to override the default model (`openai/gpt-oss-120b`).
 
 ## Commands
 

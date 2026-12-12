@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 
-export const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+export const DEFAULT_MODEL = "openai/gpt-oss-120b";
 export const MODEL = process.env.GROQ_MODEL ?? DEFAULT_MODEL;
 export const MAX_DIFF_CHARS = 24_000;
 export const MISSING_API_KEY_MSG =
