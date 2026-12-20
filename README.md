@@ -4,7 +4,7 @@ CLI tool that generates Conventional Commit messages and streams code reviews fr
 
 [![npm version](https://img.shields.io/npm/v/@ls_1128/git-review)](https://www.npmjs.com/package/@ls_1128/git-review)
 [![CI](https://github.com/LAKSHYA9941/git-review/actions/workflows/ci.yml/badge.svg)](https://github.com/LAKSHYA9941/git-review/actions/workflows/ci.yml)
-[![License: ISC](https://img.shields.io/badge/license-ISC-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## Quick start
 
@@ -91,4 +91,4 @@ npm run build
 
 ## License
 
-[ISC](LICENSE)
+[MIT](LICENSE)
