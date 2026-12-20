@@ -3,7 +3,6 @@
 CLI tool that generates Conventional Commit messages and streams code reviews from git diffs using Groq.
 
 [![npm version](https://img.shields.io/npm/v/@ls_1128/git-review)](https://www.npmjs.com/package/@ls_1128/git-review)
-[![CI](https://github.com/LAKSHYA9941/git-review/actions/workflows/ci.yml/badge.svg)](https://github.com/LAKSHYA9941/git-review/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 ## Quick start
 
